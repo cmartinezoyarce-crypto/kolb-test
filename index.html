@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Diagnóstico Estilo de Aprendizaje (Kolb) — IP Valle Central</title>
+
+  <style>
+    :root{
+      /* ===== Identidad IP Valle Central (aprox desde tu portada) ===== */
+      --ipvc-blue: #3848A0;
+      --ipvc-blue-2: #2f3d8e;
+      --ipvc-ink: #0f172a;
+      --ipvc-muted: #5b6477;
+      --ipvc-bg: #f3f5fb;
+      --ipvc-card: #ffffff;
+      --ipvc-line: rgba(15,23,42,.12);
+      --ipvc-magenta: #C61467;
+      --ipvc-yellow: #D7EB34;
+
+      --shadow: 0 14px 40px rgba(2,6,23,.12);
+      --r-lg: 18px;
+      --r-md: 12px;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: var(--ipvc-bg);
+      color: var(--ipvc-ink);
+      line-height: 1.45;
+    }
+
+    /* ===== HERO / PORTADA ===== */
+    .hero{
+  width:100%;
+  min-height: 280px;
+  background: url("portada.png") center/cover no-repeat;
+  position: relative;
+  overflow:hidden;
+
+  /* ✅ centra verticalmente el contenido */
+  display: flex;
+  align-items: center;   /* vertical */
+}
+
+.hero-inner{
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 26px 18px;
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* 👈 izquierda */
+  gap: 14px;
+}
+    .hero-title{
+      margin: 0;
+      color: #fff;
+      font-weight: 850;
+      letter-spacing: .2px;
+      font-size: clamp(1.4rem, 2.4vw, 2rem);
+      text-shadow: 0 8px 24px rgba(0,0,0,.25);
+    }
+    .hero-sub{
+      margin: .35rem 0 0;
+      color: rgba(255,255,255,.88);
+      font-size: .98rem;
+      max-width: 58ch;
+      text-shadow: 0 6px 18px rgba(0,0,0,.22);
+    }
+
+    /* ===== CONTENEDOR ===== */
+    main{
+      max-width: 980px;
+      margin: -3px auto 0;
+      padding: 0 18px 40px;
+    }
+
+    .card{
+      background: var(--ipvc-card);
+      border: 1px solid var(--ipvc-line);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow);
+      padding: 24px 18px 18px; /* más aire arriba */
+}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 780px){
+      .grid{ grid-template-columns:1fr; }
+      main{ margin-top: -36px; }
+      .hero{ min-height: 220px; }
+    }
+
+    label{
+      display:block;
+      font-size:.92rem;
+      color: var(--ipvc-muted);
+      margin: 0 0 6px;
+      font-weight: 650;
+    }
+
+    input{
+      width:100%;
+      border-radius: var(--r-md);
+      border: 1px solid var(--ipvc-line);
+      background: #fff;
+      color: var(--ipvc-ink);
+      padding: 10px 12px;
+      font-size: 1rem;
+      outline:none;
+    }
+    input::placeholder{ color: rgba(15,23,42,.45); }
+    input:focus{
+      border-color: rgba(56,72,160,.45);
+      box-shadow: 0 0 0 4px rgba(56,72,160,.12);
+    }
+
+    .hint{
+      color: var(--ipvc-muted);
+      font-size:.92rem;
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      border: 1px dashed rgba(56,72,160,.25);
+      border-radius: var(--r-md);
+      background: rgba(56,72,160,.05);
+    }
+
+    .divider{
+      height:1px;
+      background: var(--ipvc-line);
+      margin: 16px 0;
+    }
+
+    /* ===== PREGUNTAS ===== */
+    .q{
+      padding: 14px 0;
+      border-top: 1px solid var(--ipvc-line);
+    }
+    .q:first-of-type{ border-top:none; }
+
+    .q-title{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items: baseline;
+      margin: 0 0 10px;
+    }
+    .q-title strong{
+      font-size: 1.02rem;
+      color: var(--ipvc-ink);
+    }
+    .q-title span{
+      font-size:.88rem;
+      color: var(--ipvc-muted);
+    }
+
+    /* ===== Drag & Drop ===== */
+    .dnd-list{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .dnd-card{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      border:1px solid var(--ipvc-line);
+      border-radius: 14px;
+      padding:12px 12px;
+      background: #fff;
+      cursor: grab;
+      user-select:none;
+      transition: transform .08s ease, box-shadow .12s ease, border-color .12s ease;
+    }
+    .dnd-card:hover{
+      border-color: rgba(56,72,160,.28);
+      box-shadow: 0 8px 18px rgba(2,6,23,.06);
+    }
+    .dnd-card:active{ cursor: grabbing; }
+
+    .dnd-grip{
+      width:28px;
+      height:28px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius: 10px;
+      border:1px solid rgba(56,72,160,.22);
+      background: rgba(56,72,160,.06);
+      color: var(--ipvc-blue);
+      font-weight:900;
+      line-height:1;
+      flex:0 0 auto;
+    }
+    .dnd-text{ font-size: .98rem; color: var(--ipvc-ink); }
+
+    .dnd-card.dragging{
+      opacity:.6;
+      border-color: rgba(56,72,160,.45);
+      transform: scale(.995);
+    }
+    .dnd-card.over{
+      outline: 2px solid rgba(56,72,160,.25);
+      outline-offset: 2px;
+    }
+
+    .dnd-hint{
+      margin: 10px 0 0;
+      color: var(--ipvc-muted);
+      font-size: .88rem;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .rank-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(56,72,160,.22);
+      background: rgba(56,72,160,.06);
+      color: var(--ipvc-blue);
+      font-weight: 800;
+      font-size: .82rem;
+      white-space: nowrap;
+    }
+    .rank-dot{
+  width:10px;
+  height:10px;
+  border-radius:999px;
+  background: var(--ipvc-blue);
+  box-shadow: 0 0 0 4px rgba(56,72,160,.22);
+}
+.dnd-instructions{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(56,72,160,.22);
+  background: rgba(56,72,160,.05);
+}
+
+.dnd-instructions-icon{
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--ipvc-blue);
+  font-weight: 900;
+}
+
+.dnd-instructions-text{
+  font-size: .95rem;
+  color: var(--ipvc-ink);
+}
+
+.dnd-instructions-text strong{
+  color: var(--ipvc-blue);
+}
+    /* ===== BOTONES con tus imágenes ===== */
+    .actions{
+      display:flex;
+      gap: 14px;
+      justify-content:flex-end;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top: 16px;
+    }
+
+    .nav-arrow{
+      width: 58px;
+      height: 58px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+      box-shadow: 0 10px 22px rgba(2,6,23,.14);
+    }
+    .nav-arrow:hover{
+      transform: scale(1.06);
+      filter: brightness(1.02);
+      box-shadow: 0 14px 26px rgba(2,6,23,.18);
+    }
+    .nav-arrow:active{ transform: scale(1.02); }
+    .nav-arrow:focus{ outline: 4px solid rgba(56,72,160,.18); outline-offset: 3px; }
+
+    .nav-reset{ background-image:url("b_atras02.png"); }
+    .nav-reset:hover{ background-image:url("b_atras01.png"); }
+
+    .nav-submit{ background-image:url("b_adelante02.png"); }
+    .nav-submit:hover{ background-image:url("b_adelante01.png"); }
+
+    .btn-label{
+      font-size: .9rem;
+      color: var(--ipvc-muted);
+      font-weight: 700;
+      text-align:center;
+      margin-top: 6px;
+    }
+    .btn-stack{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap: 4px;
+      min-width: 92px;
+    }
+.actions{
+  display:flex;
+  gap:14px;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  margin-top: 18px;
+}
+
+.actions button{
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: .95rem;
+  font-weight: 800;
+  letter-spacing: .2px;
+  cursor:pointer;
+  transition: transform .08s ease, box-shadow .12s ease, filter .12s ease;
+}
+
+/* Botón principal */
+.btn-primary{
+  background: linear-gradient(
+    180deg,
+    var(--ipvc-blue),
+    var(--ipvc-blue-2)
+  );
+  color: #fff;
+  border: none;
+  box-shadow: 0 10px 24px rgba(56,72,160,.35);
+}
+.btn-primary:hover{
+  filter: brightness(1.05);
+  box-shadow: 0 14px 30px rgba(56,72,160,.45);
+}
+.btn-primary:active{
+  transform: translateY(1px);
+}
+
+/* Botón secundario */
+.btn-secondary{
+  background: #fff;
+  color: var(--ipvc-blue);
+  border: 2px solid rgba(56,72,160,.35);
+}
+.btn-secondary:hover{
+  background: rgba(56,72,160,.06);
+}
+
+    /* ===== MENSAJES ===== */
+    .msg{
+      margin-top: 14px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--ipvc-line);
+      background: #fff;
+      color: var(--ipvc-muted);
+      font-size: .95rem;
+    }
+    .msg.ok{
+      border-color: rgba(16,185,129,.25);
+      background: rgba(16,185,129,.06);
+      color: #047857;
+      font-weight: 700;
+    }
+    .msg.warn{
+      border-color: rgba(245,158,11,.25);
+      background: rgba(245,158,11,.06);
+      color: #92400e;
+      font-weight: 700;
+    }
+    .msg.bad{
+      border-color: rgba(244,63,94,.25);
+      background: rgba(244,63,94,.06);
+      color: #9f1239;
+      font-weight: 700;
+    }
+
+    /* ===== RESULTADO ===== */
+    .result{
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--r-lg);
+      border: 1px solid rgba(56,72,160,.22);
+      background: linear-gradient(180deg, rgba(56,72,160,.06), rgba(56,72,160,.02));
+      display:none;
+    }
+    .result h2{
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      color: var(--ipvc-blue-2);
+    }
+    .result .meta{
+      color: var(--ipvc-muted);
+      margin: 0 0 12px;
+      font-size: .95rem;
+    }
+
+    .score-grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 12px 0 8px;
+    }
+    @media (max-width: 780px){
+      .score-grid{ grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .pill{
+      border: 1px solid var(--ipvc-line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: #fff;
+    }
+    .pill strong{
+      display:block;
+      font-size: 1.05rem;
+      color: var(--ipvc-ink);
+    }
+    .pill span{
+      color: var(--ipvc-muted);
+      font-size: .88rem;
+    }
+    .footnote{
+      margin-top: 10px;
+      color: var(--ipvc-muted);
+      font-size: .9rem;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HERO con tu imagen de portada -->
+  <section class="hero" aria-label="Portada IP Valle Central">
+    <div class="hero-inner">
+  <img src="logo.png" alt="Instituto Profesional Valle Central" class="hero-logo">
+
+  <h1 class="hero-title">Diagnóstico de Estilo de Aprendizaje (Modelo Kolb)</h1>
+  <p class="hero-sub">
+    Ordena por arrastre las frases en cada ítem. Arriba = más representativo.
+    Al final verás tu resultado y se registrará en la planilla.
+  </p>
+</div>
+  </section>
+
+  <main>
+    <div class="card">
+      <form id="kolbForm" autocomplete="on">
+        <div class="grid">
+          <div>
+            <label for="fullName">Nombre y apellido</label>
+            <input id="fullName" name="fullName" type="text" placeholder="Ej: Cristian Martínez" required />
+          </div>
+          <div>
+            <label for="email">Correo</label>
+            <input id="email" name="email" type="email" placeholder="ej: nombre@institucion.cl" required />
+          </div>
+          <div>
+            <label for="course">Curso / asignatura</label>
+            <input id="course" name="course" type="text" placeholder="Ej: Taller de Comunicación Visual 3" required />
+          </div>
+          <div>
+            <label for="section">Sección / paralelo</label>
+            <input id="section" name="section" type="text" placeholder="Ej: A" required />
+          </div>
+        </div>
+
+        <p class="hint">
+          <strong>Diagnóstico pedagógico:</strong> este instrumento orienta preferencias de aprendizaje; no “etiqueta” de forma fija. Úsalo como insumo para diversificar metodologías.
+        </p>
+
+        <div class="divider"></div>
+<div class="dnd-instructions">
+  <div class="dnd-instructions-icon">↕</div>
+  <div class="dnd-instructions-text">
+    <strong>¿Cómo responder?</strong><br>
+    En cada ítem, <strong>arrastra las frases</strong> para ordenarlas según qué tan representativas son para ti.
+    La frase <strong>más arriba vale más</strong> y la de más abajo vale menos.
+  </div>
+</div>
+
+
+        <div id="questions"></div>
+
+        <!-- Botones con tus PNG -->
+        <div class="actions">
+  <button type="button" class="btn-secondary" id="btnReset">
+    Reiniciar
+  </button>
+
+  <button type="submit" class="btn-primary" id="btnSubmit">
+    Ver resultado y enviar
+  </button>
+</div>
+        <div id="status" class="msg" style="display:none;"></div>
+
+        <div id="result" class="result" aria-live="polite">
+          <h2 id="resultTitle"></h2>
+          <p class="meta" id="resultMeta"></p>
+
+          <div class="score-grid" id="scoreGrid"></div>
+
+          <div class="divider"></div>
+          <div id="resultText"></div>
+
+          <p class="footnote">
+            Sugerencia: combina actividades de experiencia, reflexión, conceptualización y aplicación para cubrir distintos perfiles del curso.
+          </p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+<script>
+/**
+ * =========================================================
+ * CONFIG
+ * Pega aquí tu URL del Apps Script (termina en /exec)
+ * =========================================================
+ */
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxWZvy8AV64Uay7xyW8paxTOJA7zgQbg8QSmRXpd1Tle2sMh92gJv9iNsXzQ9R3RO0i/exec";
+
+/**
+ * =========================================================
+ * ÍTEMS (12) con 4 opciones mapeadas a EC/OR/CA/EA
+ * =========================================================
+ */
+const ITEMS = [
+  {
+    prompt: "Cuando me enfrento a algo nuevo, suelo…",
+    options: [
+      { text: "involucrarme y sentir cómo se vive en la práctica.", mode: "EC" },
+      { text: "mirar con calma y pensar antes de sacar conclusiones.", mode: "OR" },
+      { text: "buscar una explicación conceptual o un modelo que lo ordene.", mode: "CA" },
+      { text: "probar rápidamente una forma de hacerlo y ajustar sobre la marcha.", mode: "EA" },
+    ]
+  },
+  {
+    prompt: "En una clase o taller, aprendo mejor cuando…",
+    options: [
+      { text: "hay ejemplos reales y cercanos, con situaciones concretas.", mode: "EC" },
+      { text: "puedo observar, tomar notas y reflexionar sobre lo visto.", mode: "OR" },
+      { text: "se presentan conceptos, marcos y definiciones claras.", mode: "CA" },
+      { text: "hago ejercicios y aplico lo aprendido de inmediato.", mode: "EA" },
+    ]
+  },
+  {
+    prompt: "Si tengo que resolver un problema, me ayuda más…",
+    options: [
+      { text: "conocer el contexto y las personas involucradas.", mode: "EC" },
+      { text: "revisar lo ocurrido y analizarlo desde varias perspectivas.", mode: "OR" },
+      { text: "entender los principios y relaciones entre variables.", mode: "CA" },
+      { text: "poner en marcha una solución piloto y medir resultados.", mode: "EA" },
+    ]
+  },
+  {
+    prompt: "Cuando recibo feedback, suelo preferir…",
+    options: [
+      { text: "comentarios con ejemplos concretos de lo que funcionó/no funcionó.", mode: "EC" },
+      { text: "tiempo para procesarlo y pensar cómo incorporarlo.", mode: "OR" },
+      { text: "criterios claros y fundamentos que expliquen el porqué.", mode: "CA" },
+      { text: "acciones específicas para probar en la próxima entrega.", mode: "EA" },
+    ]
+  },
+  {
+    prompt: "En proyectos grupales, tiendo a aportar más cuando…",
+    options: [
+      { text: "conecto con la experiencia del usuario o del público objetivo.", mode: "EC" },
+      { text: "escucho, observo y ordeno ideas antes de decidir.", mode: "OR" },
+      { text: "estructuro el problema y propongo un marco lógico.", mode: "CA" },
+      { text: "impulso la acción: prototipos, pruebas y tareas concretas.", mode: "EA" },
+    ]
+  },
+  {
+    prompt: "Si una idea no está clara, normalmente…",
+    options: [
+      { text: "la llevo a un ejemplo concreto para verla ‘en la vida real’.", mode: "EC" },
+      { text: "la miro desde distintas opiniones y experiencias.", mode: "OR" },
+      { text: "la traduzco a conceptos y la relaciono con teoría.", mode: "CA" },
+      { text: "la testeo: hago una versión rápida y veo qué pasa.", mode: "EA" },
+    ]
+  },
+  {
+    prompt: "Cuando estudio por mi cuenta, me sirve más…",
+    options: [
+      { text: "vincularlo con experiencias propias o casos reales.", mode: "EC" },
+      { text: "leer y luego detenerme a reflexionar y resumir.", mode: "OR" },
+      { text: "hacer mapas conceptuales, esquemas y definiciones.", mode: "CA" },
+      { text: "hacer ejercicios, mini-proyectos o prácticas.", mode: "EA" },
+    ]
+  },
+  {
+    prompt: "En un tema complejo, yo avanzo mejor si…",
+    options: [
+      { text: "lo relaciono con situaciones concretas y cercanas.", mode: "EC" },
+      { text: "observo ejemplos, comparo y saco conclusiones.", mode: "OR" },
+      { text: "entiendo el modelo general y sus reglas.", mode: "CA" },
+      { text: "pruebo pasos y voy corrigiendo en el camino.", mode: "EA" },
+    ]
+  },
+  {
+    prompt: "Cuando planifico mi trabajo, prefiero…",
+    options: [
+      { text: "considerar el impacto real en personas y contexto.", mode: "EC" },
+      { text: "revisar antecedentes y aprender de experiencias previas.", mode: "OR" },
+      { text: "definir criterios y una estructura lógica.", mode: "CA" },
+      { text: "definir acciones y empezar por una primera versión.", mode: "EA" },
+    ]
+  },
+  {
+    prompt: "En una discusión, normalmente…",
+    options: [
+      { text: "me baso en ejemplos concretos para explicar mi punto.", mode: "EC" },
+      { text: "escucho y pondero antes de hablar.", mode: "OR" },
+      { text: "busco coherencia interna y fundamentos conceptuales.", mode: "CA" },
+      { text: "propongo un experimento o una prueba para decidir.", mode: "EA" },
+    ]
+  },
+  {
+    prompt: "Si me dan una herramienta nueva, aprendo más rápido cuando…",
+    options: [
+      { text: "la uso en una situación real que me importe.", mode: "EC" },
+      { text: "miro tutoriales y analizo el flujo antes de hacerlo.", mode: "OR" },
+      { text: "entiendo la lógica detrás (conceptos, reglas, por qué).", mode: "CA" },
+      { text: "me lanzo a practicar y resuelvo problemas al vuelo.", mode: "EA" },
+    ]
+  },
+  {
+    prompt: "Al finalizar una experiencia de aprendizaje, me queda más cuando…",
+    options: [
+      { text: "me acuerdo de lo vivido y lo que sentí/aprendí ahí.", mode: "EC" },
+      { text: "reflexiono sobre qué funcionó, qué no y por qué.", mode: "OR" },
+      { text: "puedo explicar el concepto con claridad y estructura.", mode: "CA" },
+      { text: "sé cómo aplicarlo en una tarea o proyecto nuevo.", mode: "EA" },
+    ]
+  },
+];
+
+/**
+ * =========================================================
+ * HELPERS
+ * =========================================================
+ */
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, (m) => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+  }[m]));
+}
+
+/**
+ * =========================================================
+ * RENDER (Drag & Drop)
+ * =========================================================
+ */
+const questionsEl = document.getElementById("questions");
+
+function renderQuestions(){
+  questionsEl.innerHTML = "";
+
+  ITEMS.forEach((item, idx) => {
+    const q = document.createElement("section");
+    q.className = "q";
+    q.dataset.index = String(idx);
+
+    const title = document.createElement("div");
+    title.className = "q-title";
+    title.innerHTML = `<strong>Ítem ${idx + 1}: ${escapeHtml(item.prompt)}</strong><span>Arrastra para ordenar</span>`;
+    q.appendChild(title);
+
+    const list = document.createElement("div");
+    list.className = "dnd-list";
+    list.dataset.q = String(idx);
+
+    item.options.forEach((opt, j) => {
+      const card = document.createElement("div");
+      card.className = "dnd-card";
+      card.draggable = true;
+      card.dataset.q = String(idx);
+      card.dataset.opt = String(j);
+
+      card.innerHTML = `
+        <div class="dnd-grip" aria-hidden="true">⋮⋮</div>
+        <div class="dnd-text">${escapeHtml(opt.text)}</div>
+      `;
+      list.appendChild(card);
+    });
+
+    q.appendChild(list);
+
+    const hint = document.createElement("div");
+    hint.className = "dnd-hint";
+    hint.innerHTML = `<span class="rank-badge"><span class="rank-dot"></span> Arriba = 4 · Abajo = 1</span>`;
+    q.appendChild(hint);
+
+    questionsEl.appendChild(q);
+  });
+
+  initDragAndDrop();
+}
+renderQuestions();
+
+/**
+ * =========================================================
+ * DRAG & DROP LOGIC (sin librerías)
+ * =========================================================
+ */
+function initDragAndDrop(){
+  const lists = document.querySelectorAll(".dnd-list");
+
+  lists.forEach(list => {
+    list.addEventListener("dragstart", (e) => {
+      const card = e.target.closest(".dnd-card");
+      if(!card) return;
+      card.classList.add("dragging");
+      e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("text/plain", card.dataset.q + "|" + card.dataset.opt);
+    });
+
+    list.addEventListener("dragend", (e) => {
+      const card = e.target.closest(".dnd-card");
+      if(card) card.classList.remove("dragging");
+      list.querySelectorAll(".dnd-card").forEach(c => c.classList.remove("over"));
+    });
+
+    list.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      const dragging = list.querySelector(".dnd-card.dragging");
+      if(!dragging) return;
+
+      const after = getDragAfterElement(list, e.clientY);
+      if(after == null){
+        list.appendChild(dragging);
+      } else {
+        list.insertBefore(dragging, after);
+      }
+
+      list.querySelectorAll(".dnd-card").forEach(c => c.classList.remove("over"));
+      const over = e.target.closest(".dnd-card");
+      if(over && over !== dragging) over.classList.add("over");
+    });
+
+    list.addEventListener("drop", (e) => {
+      e.preventDefault();
+      list.querySelectorAll(".dnd-card").forEach(c => c.classList.remove("over"));
+    });
+  });
+}
+
+function getDragAfterElement(container, y){
+  const cards = [...container.querySelectorAll(".dnd-card:not(.dragging)")];
+  return cards.reduce((closest, child) => {
+    const box = child.getBoundingClientRect();
+    const offset = y - (box.top + box.height / 2);
+    if(offset < 0 && offset > closest.offset){
+      return { offset, element: child };
+    } else {
+      return closest;
+    }
+  }, { offset: Number.NEGATIVE_INFINITY, element: null }).element;
+}
+
+/**
+ * =========================================================
+ * VALIDATION
+ * =========================================================
+ */
+function validateAll(){
+  for(let i=0;i<ITEMS.length;i++){
+    const list = document.querySelector(`.dnd-list[data-q="${i}"]`);
+    if(!list) return { ok:false, msg:`No se encontró el ítem ${i+1}.` };
+    const cards = list.querySelectorAll(".dnd-card");
+    if(cards.length !== 4) return { ok:false, msg:`El ítem ${i+1} está incompleto.` };
+  }
+  return { ok:true, msg:"OK" };
+}
+
+/**
+ * =========================================================
+ * SCORING
+ * Posición: 0=4, 1=3, 2=2, 3=1
+ * x = CA - EC
+ * y = EA - OR
+ * =========================================================
+ */
+function computeScores(){
+  const scores = { EC:0, OR:0, CA:0, EA:0 };
+
+  ITEMS.forEach((item, qi) => {
+    const list = document.querySelector(`.dnd-list[data-q="${qi}"]`);
+    const cards = [...list.querySelectorAll(".dnd-card")];
+
+    cards.forEach((card, pos) => {
+      const optIndex = Number(card.dataset.opt);
+      const rank = 4 - pos;
+      const mode = item.options[optIndex].mode;
+      scores[mode] += rank;
+    });
+  });
+
+  const x = scores.CA - scores.EC;
+  const y = scores.EA - scores.OR;
+  const style = quadrantStyle(x, y, scores);
+
+  return { scores, x, y, style };
+}
+
+function quadrantStyle(x, y, scores){
+  let primary = null;
+  if(x < 0 && y < 0) primary = "Divergente";
+  else if(x > 0 && y < 0) primary = "Asimilador";
+  else if(x > 0 && y > 0) primary = "Convergente";
+  else if(x < 0 && y > 0) primary = "Acomodador";
+  else primary = null;
+
+  const combos = [
+    { style:"Divergente", score: scores.EC + scores.OR },
+    { style:"Asimilador", score: scores.CA + scores.OR },
+    { style:"Convergente", score: scores.CA + scores.EA },
+    { style:"Acomodador", score: scores.EC + scores.EA },
+  ].sort((a,b)=>b.score-a.score);
+
+  if(!primary) {
+    if(combos[0].score === combos[1].score) return "Mixto";
+    return combos[0].style;
+  }
+  return primary;
+}
+
+function styleText(style){
+  const texts = {
+    "Divergente": `
+      <p><strong>Perfil:</strong> integras experiencia y reflexión. Sueles ver varias perspectivas y conectar ideas con contextos reales.</p>
+      <p><strong>Te ayuda:</strong> análisis de casos, debates guiados, bitácoras de reflexión, observación de referentes, feedback con ejemplos.</p>
+    `,
+    "Asimilador": `
+      <p><strong>Perfil:</strong> aprendes desde la reflexión y la conceptualización. Te sirven marcos teóricos y estructuras claras.</p>
+      <p><strong>Te ayuda:</strong> lecturas con guía, mapas conceptuales, modelos, síntesis, fundamentos y criterios.</p>
+    `,
+    "Convergente": `
+      <p><strong>Perfil:</strong> aprendes desde conceptos y aplicación. Te orientas a resolver problemas y convertir ideas en soluciones.</p>
+      <p><strong>Te ayuda:</strong> desafíos, ejercicios aplicados, prototipos, pruebas, rúbricas y metas de desempeño.</p>
+    `,
+    "Acomodador": `
+      <p><strong>Perfil:</strong> aprendes haciendo y experimentando. Te sirve probar, iterar y aprender del error rápidamente.</p>
+      <p><strong>Te ayuda:</strong> talleres prácticos, sprints, prototipos rápidos, ABP, exploración guiada.</p>
+    `,
+    "Mixto": `
+      <p><strong>Perfil:</strong> no aparece una preferencia dominante. Es común: varías según tarea, tema y contexto.</p>
+      <p><strong>Te ayuda:</strong> combinar práctica, reflexión, teoría y aplicación; elegir estrategias según el desafío.</p>
+    `
+  };
+  return texts[style] || texts["Mixto"];
+}
+
+/**
+ * =========================================================
+ * UI
+ * =========================================================
+ */
+const statusEl = document.getElementById("status");
+const resultEl = document.getElementById("result");
+const resultTitleEl = document.getElementById("resultTitle");
+const resultMetaEl = document.getElementById("resultMeta");
+const resultTextEl = document.getElementById("resultText");
+const scoreGridEl = document.getElementById("scoreGrid");
+
+function showStatus(type, msg){
+  statusEl.className = "msg " + (type || "");
+  statusEl.textContent = msg;
+  statusEl.style.display = "block";
+}
+function hideStatus(){ statusEl.style.display = "none"; }
+
+function showResult({scores, x, y, style}){
+  resultTitleEl.textContent = `Tu estilo predominante: ${style}`;
+  resultMetaEl.textContent = `Puntajes: EC ${scores.EC} · OR ${scores.OR} · CA ${scores.CA} · EA ${scores.EA}  |  (CA−EC = ${x}, EA−OR = ${y})`;
+
+  scoreGridEl.innerHTML = `
+    <div class="pill"><strong>${scores.EC}</strong><span>Experiencia concreta (EC)</span></div>
+    <div class="pill"><strong>${scores.OR}</strong><span>Observación reflexiva (OR)</span></div>
+    <div class="pill"><strong>${scores.CA}</strong><span>Conceptualización abstracta (CA)</span></div>
+    <div class="pill"><strong>${scores.EA}</strong><span>Experimentación activa (EA)</span></div>
+  `;
+
+  resultTextEl.innerHTML = styleText(style);
+  resultEl.style.display = "block";
+  resultEl.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+/**
+ * =========================================================
+ * BUILD PAYLOAD + POST
+ * =========================================================
+ */
+function buildPayload(){
+  const fullName = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const course = document.getElementById("course").value.trim();
+  const section = document.getElementById("section").value.trim();
+
+  const result = computeScores();
+
+  const itemRanks = ITEMS.map((item, qi) => {
+    const list = document.querySelector(`.dnd-list[data-q="${qi}"]`);
+    const cards = [...list.querySelectorAll(".dnd-card")];
+
+    return {
+      item: qi+1,
+      prompt: item.prompt,
+      options: cards.map((card, pos) => {
+        const optIndex = Number(card.dataset.opt);
+        return { text: item.options[optIndex].text, mode: item.options[optIndex].mode, rank: 4 - pos };
+      })
+    };
+  });
+
+  return {
+    meta: { timestampISO: new Date().toISOString(), userAgent: navigator.userAgent },
+    student: { fullName, email, course, section },
+    result,
+    itemRanks
+  };
+}
+
+async function postToAppsScript(payload){
+  await fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+}
+
+/**
+ * =========================================================
+ * RESET
+ * =========================================================
+ */
+document.getElementById("btnReset").addEventListener("click", () => {
+  renderQuestions();
+  hideStatus();
+  resultEl.style.display = "none";
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+/**
+ * =========================================================
+ * SUBMIT
+ * =========================================================
+ */
+document.getElementById("kolbForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  hideStatus();
+
+  const v = validateAll();
+  if(!v.ok){
+    showStatus("warn", v.msg);
+    return;
+  }
+
+  if(!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PEGA_AQUI")){
+    showStatus("bad", "Falta configurar la URL del Apps Script (APPS_SCRIPT_URL). Aún así, te mostraré el resultado en pantalla.");
+  }
+
+  const payload = buildPayload();
+  showResult(payload.result);
+
+  if(APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes("PEGA_AQUI")){
+    try{
+      showStatus("ok", "Enviando registro…");
+      await postToAppsScript(payload);
+      showStatus("ok", "Listo: tu resultado se mostró y tu registro quedó guardado.");
+    }catch(err){
+      console.error(err);
+      showStatus("bad", "Tu resultado se mostró, pero hubo un problema al guardar en la planilla. Revisa la configuración del Apps Script.");
+    }
+  }
+});
+</script>
+</body>
+</html>
